@@ -35,7 +35,7 @@ export default defineConfig({
           item.priority = 0.4;
           item.changefreq = "monthly";
         }
-        if (item.url.replace(/\/$/, "") === "https://nitroxstudios.com/lineapp") {
+        if (item.url.replace(/\/$/, "") === "https://nitroxstudios.com/line-for-linux") {
           item.priority = 0.6;
           item.changefreq = "monthly";
         }

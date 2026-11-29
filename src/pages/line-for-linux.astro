@@ -3,31 +3,31 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Nav from "../components/Nav.astro";
 import Footer from "../components/Footer.astro";
 
-const title = "Lineapp — Unofficial LINE for Linux and macOS";
+const title = "LINE for Linux — Unofficial native desktop client";
 const description =
-  "Lineapp is an unofficial LINE desktop client for Linux and macOS. Native chat in Rust and Tauri — friends, groups, stickers, photos, files, and a model you bring. Linux builds are a .deb, an AppImage, and a Flatpak. Beta: no voice or video calls.";
-const imageAlt = "Lineapp — unofficial LINE desktop client";
+  "LINE for Linux is an unofficial native desktop client for chat, stickers, photos, files, and voice messages. Install a .deb, an AppImage, or a Flatpak. The same app also runs on macOS. Beta: no voice or video calls.";
+const imageAlt = "LINE for Linux — unofficial native desktop client";
 
 const shots = [
   {
     src: "/products/lineapp/chat-dark.png",
     width: 720,
     height: 472,
-    alt: "Lineapp in dark mode, with a chat list and an open conversation",
+    alt: "LINE for Linux in dark mode, with a chat list and an open conversation",
     caption: "Dark mode",
   },
   {
     src: "/products/lineapp/chat-light.png",
     width: 720,
     height: 472,
-    alt: "Lineapp in light mode, with the same chat list and conversation",
+    alt: "LINE for Linux in light mode, with the same chat list and conversation",
     caption: "Light mode",
   },
   {
     src: "/products/lineapp/agent.png",
     width: 720,
     height: 497,
-    alt: "The Lineapp agent answering a question about a saved chat",
+    alt: "The LINE for Linux agent answering a question about a saved chat",
     caption: "Agent",
   },
   {
@@ -96,21 +96,21 @@ const packages = [
   {
     name: "Debian and Ubuntu",
     file: "LINE_0.1.0_amd64.deb",
-    href: "https://github.com/khkwan0/lineapp/releases/latest/download/LINE_0.1.0_amd64.deb",
+    href: "https://github.com/khkwan0/line-for-linux/releases/latest/download/LINE_0.1.0_amd64.deb",
     note: "The package name is line. It collides with the official LINE package.",
     command: "sudo apt install ./LINE_0.1.0_amd64.deb",
   },
   {
     name: "AppImage",
     file: "LINE_0.1.0_amd64.AppImage",
-    href: "https://github.com/khkwan0/lineapp/releases/latest/download/LINE_0.1.0_amd64.AppImage",
+    href: "https://github.com/khkwan0/line-for-linux/releases/latest/download/LINE_0.1.0_amd64.AppImage",
     note: "Mounting needs libfuse2. APPIMAGE_EXTRACT_AND_RUN=1 unpacks it instead.",
     command: "chmod +x LINE_0.1.0_amd64.AppImage",
   },
   {
     name: "Flatpak",
     file: "LINE_0.1.0_amd64.flatpak",
-    href: "https://github.com/khkwan0/lineapp/releases/latest/download/LINE_0.1.0_amd64.flatpak",
+    href: "https://github.com/khkwan0/line-for-linux/releases/latest/download/LINE_0.1.0_amd64.flatpak",
     note: "App id dev.lineapp.desktop. The sandbox keeps its own session.",
     command: "flatpak install --user ./LINE_0.1.0_amd64.flatpak",
   },
@@ -126,12 +126,12 @@ const limits = [
 const softwareLd = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  name: "Lineapp",
+  name: "LINE for Linux",
   applicationCategory: "CommunicationApplication",
   operatingSystem: "Linux, macOS",
   softwareVersion: "0.1.0",
-  url: "https://nitroxstudios.com/lineapp",
-  downloadUrl: "https://github.com/khkwan0/lineapp/releases/latest",
+  url: "https://nitroxstudios.com/line-for-linux",
+  downloadUrl: "https://github.com/khkwan0/line-for-linux/releases/latest",
   description,
   offers: {
     "@type": "Offer",
@@ -149,7 +149,7 @@ const softwareLd = {
 <BaseLayout
   title={title}
   description={description}
-  canonicalPath="/lineapp"
+  canonicalPath="/line-for-linux"
   imageAlt={imageAlt}
 >
   <Nav />
@@ -160,21 +160,22 @@ const softwareLd = {
           <span class="section-label">Desktop client</span>
           <h1 id="lineapp-title">
             <img src="/products/lineapp/icon.png" width="48" height="48" alt="" />
-            Lineapp
+            LINE for Linux
           </h1>
           <p class="section-lead">
-            An unofficial LINE messenger for Linux and macOS. Chat with friends and groups
-            in a native window, written in Rust and Tauri.
+            An unofficial native desktop client. LINE ships for Windows and macOS and does not
+            ship a native Linux build. This one is a Rust and Tauri window for chat, stickers,
+            photos, files, and voice messages. It also runs on macOS.
           </p>
           <p class="beta">
-            <strong>Beta.</strong> Unfinished. It breaks, and it changes without warning.
-            It does not place voice or video calls.
+            <strong>Unofficial. Beta.</strong> Not made or endorsed by LY Corporation. Unfinished.
+            It breaks, and it changes without warning. It does not place voice or video calls.
           </p>
           <div class="cta">
             <a class="btn btn-primary" href="#download">Download for Linux</a>
             <a
               class="btn btn-ghost"
-              href="https://github.com/khkwan0/lineapp"
+              href="https://github.com/khkwan0/line-for-linux"
               target="_blank"
               rel="noopener noreferrer">Source on GitHub</a
             >
@@ -267,7 +268,7 @@ const softwareLd = {
           <h2 class="section-title" id="download-title">Linux packages.</h2>
           <p class="section-lead">
             Version 0.1.0, 64-bit x86. The files follow the
-            <a href="https://github.com/khkwan0/lineapp/releases/latest">latest release</a>.
+            <a href="https://github.com/khkwan0/line-for-linux/releases/latest">latest release</a>.
           </p>
         </header>
         <ul class="packages">
@@ -286,7 +287,7 @@ const softwareLd = {
           A Mac install is <code>LINE.app</code> inside a disk image,
           <code>LINE_0.1.0_aarch64.dmg</code> on Apple silicon or
           <code>LINE_0.1.0_x64.dmg</code> on Intel, built on a Mac and uploaded to the same
-          <a href="https://github.com/khkwan0/lineapp/releases">releases</a> page. The current
+          <a href="https://github.com/khkwan0/line-for-linux/releases">releases</a> page. The current
           release is the Linux packages.
         </p>
       </div>
@@ -302,8 +303,8 @@ const softwareLd = {
           {limits.map((item) => <li>{item}</li>)}
         </ul>
         <p class="disclaimer">
-          LINE is a trademark of LY Corporation. Lineapp is an unofficial client and is not
-          affiliated with, endorsed by, or supported by LINE.
+          LINE is a trademark of LY Corporation. LINE for Linux is not made by, affiliated
+          with, or endorsed by LY Corporation.
         </p>
       </div>
     </section>
@@ -333,9 +334,10 @@ const softwareLd = {
 
   h1 {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 0.75rem;
-    font-size: clamp(2.4rem, 5vw, 4rem);
+    font-size: clamp(2rem, 4.2vw, 3.15rem);
     margin-bottom: 1rem;
   }
 
@@ -346,7 +348,7 @@ const softwareLd = {
   }
 
   .hero .section-lead {
-    max-width: 38ch;
+    max-width: 46ch;
     font-size: 1.15rem;
   }
 
