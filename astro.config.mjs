@@ -35,6 +35,10 @@ export default defineConfig({
           item.priority = 0.4;
           item.changefreq = "monthly";
         }
+        if (item.url.replace(/\/$/, "") === "https://nitroxstudios.com/lineapp") {
+          item.priority = 0.6;
+          item.changefreq = "monthly";
+        }
         return item;
       },
     }),

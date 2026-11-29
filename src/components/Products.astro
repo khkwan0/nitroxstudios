@@ -109,6 +109,30 @@ const products = [
     ],
   },
   {
+    id: "lineapp",
+    name: "Lineapp",
+    tag: "Desktop client",
+    description:
+      "An unofficial LINE messenger for Linux and macOS. Friends, groups, stickers, photos, files, and voice messages in a native Rust and Tauri window, with a model you bring. Linux installs are a .deb, an AppImage, and a Flatpak. A beta: no calls, and it changes without warning.",
+    highlights: [
+      "Native Linux & macOS (Rust + Tauri)",
+      ".deb, AppImage & Flatpak",
+      "Your model for search, send & auto reply",
+    ],
+    visual: "lineapp",
+    links: [
+      { label: "Product page", href: "/lineapp" },
+      {
+        label: "GitHub",
+        href: "https://github.com/khkwan0/lineapp",
+      },
+      {
+        label: "Latest release",
+        href: "https://github.com/khkwan0/lineapp/releases/latest",
+      },
+    ],
+  },
+  {
     id: "ocr",
     name: "OCR Core Impact",
     tag: "SaaS",
@@ -381,6 +405,17 @@ const products = [
                   </div>
                 </div>
               )}
+              {product.visual === "lineapp" && (
+                <div class="lineapp-shot">
+                  <img
+                    src="/products/lineapp/chat-dark.png"
+                    alt=""
+                    width="720"
+                    height="472"
+                    loading="lazy"
+                  />
+                </div>
+              )}
               {product.visual === "meme" && (
                 <div class="panel panel-meme">
                   <div class="panel-header">
@@ -591,6 +626,19 @@ db.getCities('TH', 'Bangkok')`}</code></pre>
 
   .aula-shots img {
     width: 100%;
+  }
+
+  .lineapp-shot {
+    border-radius: 0.75rem;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: var(--bg-elevated);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  }
+
+  .lineapp-shot img {
+    width: 100%;
+    display: block;
   }
 
   .aula-secondary {

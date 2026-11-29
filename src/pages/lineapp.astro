@@ -1,0 +1,529 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+
+const title = "Lineapp — Unofficial LINE for Linux and macOS";
+const description =
+  "Lineapp is an unofficial LINE desktop client for Linux and macOS. Native chat in Rust and Tauri — friends, groups, stickers, photos, files, and a model you bring. Linux builds are a .deb, an AppImage, and a Flatpak. Beta: no voice or video calls.";
+const imageAlt = "Lineapp — unofficial LINE desktop client";
+
+const shots = [
+  {
+    src: "/products/lineapp/chat-dark.png",
+    width: 720,
+    height: 472,
+    alt: "Lineapp in dark mode, with a chat list and an open conversation",
+    caption: "Dark mode",
+  },
+  {
+    src: "/products/lineapp/chat-light.png",
+    width: 720,
+    height: 472,
+    alt: "Lineapp in light mode, with the same chat list and conversation",
+    caption: "Light mode",
+  },
+  {
+    src: "/products/lineapp/agent.png",
+    width: 720,
+    height: 497,
+    alt: "The Lineapp agent answering a question about a saved chat",
+    caption: "Agent",
+  },
+  {
+    src: "/products/lineapp/language.png",
+    width: 720,
+    height: 497,
+    alt: "Language settings listing English, Japanese, Korean, Chinese, and Thai",
+    caption: "Language",
+  },
+  {
+    src: "/products/lineapp/model.png",
+    width: 720,
+    height: 497,
+    alt: "Model settings for a local OpenAI-compatible endpoint",
+    caption: "Model settings",
+  },
+];
+
+const chat = [
+  {
+    name: "Sign in on this computer",
+    detail:
+      "The phone app scans a QR code and confirms a PIN. A saved certificate skips that PIN the next time. The session stays in the app config directory. Log out clears it.",
+  },
+  {
+    name: "Friends, groups, and files",
+    detail:
+      "The list covers friends, groups, rooms, and official accounts, plus Keep Memo. Send text, quotes, stickers, contact cards, photos, video, voice messages, and files up to 40 MB.",
+  },
+  {
+    name: "Letter sealing",
+    detail:
+      "Chats that require letter sealing encrypt before the bytes go to LINE. Text, photos, video, audio, files, and contact cards sealed to a key this client holds open in the thread.",
+  },
+  {
+    name: "Tray, type, and language",
+    detail:
+      "A red tray dot shows while anything is unread. Dark mode follows the device until you choose. Eighteen languages, including Thai, Japanese, Korean, and Chinese. Arabic runs right to left.",
+  },
+];
+
+const model = [
+  {
+    name: "Your endpoint",
+    detail:
+      "Settings takes an OpenAI-compatible endpoint, Anthropic, or Gemini, a model name, and an API key. A server on this computer works. Chat text the model reads is sent to that endpoint.",
+  },
+  {
+    name: "An agent that acts when you ask",
+    detail:
+      "The agent is its own chat. It searches saved messages and can send a text, a sticker, or a contact card, and manage friends and groups. It does not send on its own.",
+  },
+  {
+    name: "Auto reply",
+    detail:
+      "Turn it on per chat. It writes the next message and sends it as you, after the endpoint answers a short check. Guidance you write is added to every reply.",
+  },
+  {
+    name: "Away from the desk",
+    detail:
+      "Settings can open the same app in a browser on this computer, behind a password, so auto reply can be switched while you are away. Other devices stay blocked until you allow them.",
+  },
+];
+
+const packages = [
+  {
+    name: "Debian and Ubuntu",
+    file: "LINE_0.1.0_amd64.deb",
+    href: "https://github.com/khkwan0/lineapp/releases/latest/download/LINE_0.1.0_amd64.deb",
+    note: "The package name is line. It collides with the official LINE package.",
+    command: "sudo apt install ./LINE_0.1.0_amd64.deb",
+  },
+  {
+    name: "AppImage",
+    file: "LINE_0.1.0_amd64.AppImage",
+    href: "https://github.com/khkwan0/lineapp/releases/latest/download/LINE_0.1.0_amd64.AppImage",
+    note: "Mounting needs libfuse2. APPIMAGE_EXTRACT_AND_RUN=1 unpacks it instead.",
+    command: "chmod +x LINE_0.1.0_amd64.AppImage",
+  },
+  {
+    name: "Flatpak",
+    file: "LINE_0.1.0_amd64.flatpak",
+    href: "https://github.com/khkwan0/lineapp/releases/latest/download/LINE_0.1.0_amd64.flatpak",
+    note: "App id dev.lineapp.desktop. The sandbox keeps its own session.",
+    command: "flatpak install --user ./LINE_0.1.0_amd64.flatpak",
+  },
+];
+
+const limits = [
+  "No voice or video calls. A call that already happened shows as a duration in the thread. The microphone is for voice typing and voice messages.",
+  "No LINE Pay, OpenChat, LINE VOOM, albums, or notes. Official accounts appear in the list. Rich menus and coupons do not.",
+  "The sticker shop can buy free sets and sets priced in LINE Coins. It does not browse the whole store or take an app-store payment.",
+  "This is the messaging gateway the desktop app speaks. It is not the public Bot or Messaging API.",
+];
+
+const softwareLd = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "Lineapp",
+  applicationCategory: "CommunicationApplication",
+  operatingSystem: "Linux, macOS",
+  softwareVersion: "0.1.0",
+  url: "https://nitroxstudios.com/lineapp",
+  downloadUrl: "https://github.com/khkwan0/lineapp/releases/latest",
+  description,
+  offers: {
+    "@type": "Offer",
+    price: "0",
+    priceCurrency: "USD",
+  },
+  author: {
+    "@type": "Organization",
+    name: "Nitrox Studios LLC",
+    url: "https://nitroxstudios.com",
+  },
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/lineapp"
+  imageAlt={imageAlt}
+>
+  <Nav />
+  <main id="main" class="lineapp">
+    <section class="hero" aria-labelledby="lineapp-title">
+      <div class="container hero-grid">
+        <div>
+          <span class="section-label">Desktop client</span>
+          <h1 id="lineapp-title">
+            <img src="/products/lineapp/icon.png" width="48" height="48" alt="" />
+            Lineapp
+          </h1>
+          <p class="section-lead">
+            An unofficial LINE messenger for Linux and macOS. Chat with friends and groups
+            in a native window, written in Rust and Tauri.
+          </p>
+          <p class="beta">
+            <strong>Beta.</strong> Unfinished. It breaks, and it changes without warning.
+            It does not place voice or video calls.
+          </p>
+          <div class="cta">
+            <a class="btn btn-primary" href="#download">Download for Linux</a>
+            <a
+              class="btn btn-ghost"
+              href="https://github.com/khkwan0/lineapp"
+              target="_blank"
+              rel="noopener noreferrer">Source on GitHub</a
+            >
+          </div>
+        </div>
+        <figure class="hero-shot">
+          <img
+            src={shots[0].src}
+            width={shots[0].width}
+            height={shots[0].height}
+            alt={shots[0].alt}
+          />
+          <figcaption>Sample names and messages, drawn in the app window.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="window" aria-labelledby="window-title">
+      <div class="container">
+        <header class="intro">
+          <span class="section-label">The window</span>
+          <h2 class="section-title" id="window-title">Chat, then the settings around it.</h2>
+        </header>
+        <ul class="shots">
+          {
+            shots.slice(1).map((shot) => (
+              <li>
+                <figure>
+                  <img
+                    src={shot.src}
+                    width={shot.width}
+                    height={shot.height}
+                    alt={shot.alt}
+                    loading="lazy"
+                  />
+                  <figcaption>{shot.caption}</figcaption>
+                </figure>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="chat" aria-labelledby="chat-title">
+      <div class="container">
+        <header class="intro">
+          <span class="section-label">Messaging</span>
+          <h2 class="section-title" id="chat-title">The desktop chat, on this machine.</h2>
+        </header>
+        <ul class="card-list">
+          {
+            chat.map((item) => (
+              <li>
+                <h3>{item.name}</h3>
+                <p>{item.detail}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="model" aria-labelledby="model-title">
+      <div class="container">
+        <header class="intro">
+          <span class="section-label">Language model</span>
+          <h2 class="section-title" id="model-title">You bring the model.</h2>
+          <p class="section-lead">
+            Optional. The messenger works without it. Use a model that supports tool calling.
+          </p>
+        </header>
+        <ul class="card-list">
+          {
+            model.map((item) => (
+              <li>
+                <h3>{item.name}</h3>
+                <p>{item.detail}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="download" aria-labelledby="download-title">
+      <div class="container">
+        <header class="intro">
+          <span class="section-label">Download</span>
+          <h2 class="section-title" id="download-title">Linux packages.</h2>
+          <p class="section-lead">
+            Version 0.1.0, 64-bit x86. The files follow the
+            <a href="https://github.com/khkwan0/lineapp/releases/latest">latest release</a>.
+          </p>
+        </header>
+        <ul class="packages">
+          {
+            packages.map((pkg) => (
+              <li>
+                <h3>{pkg.name}</h3>
+                <p>{pkg.note}</p>
+                <code>{pkg.command}</code>
+                <a href={pkg.href}>{pkg.file}</a>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="mac">
+          A Mac install is <code>LINE.app</code> inside a disk image,
+          <code>LINE_0.1.0_aarch64.dmg</code> on Apple silicon or
+          <code>LINE_0.1.0_x64.dmg</code> on Intel, built on a Mac and uploaded to the same
+          <a href="https://github.com/khkwan0/lineapp/releases">releases</a> page. The current
+          release is the Linux packages.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="limits" aria-labelledby="limits-title">
+      <div class="container">
+        <header class="intro">
+          <span class="section-label">Limits</span>
+          <h2 class="section-title" id="limits-title">What the official app does that this does not.</h2>
+        </header>
+        <ul class="limits">
+          {limits.map((item) => <li>{item}</li>)}
+        </ul>
+        <p class="disclaimer">
+          LINE is a trademark of LY Corporation. Lineapp is an unofficial client and is not
+          affiliated with, endorsed by, or supported by LINE.
+        </p>
+      </div>
+    </section>
+  </main>
+  <Footer />
+  <script type="application/ld+json" set:html={JSON.stringify(softwareLd)} />
+</BaseLayout>
+
+<style>
+  .lineapp {
+    background: var(--bg-deep);
+  }
+
+  .hero {
+    padding: 8.5rem 0 4.5rem;
+    background:
+      radial-gradient(ellipse 55% 70% at 85% 0%, rgba(46, 196, 182, 0.14), transparent 60%),
+      var(--bg-deep);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    align-items: center;
+  }
+
+  h1 {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    margin-bottom: 1rem;
+  }
+
+  h1 img {
+    width: 0.72em;
+    height: 0.72em;
+    border-radius: 0.22em;
+  }
+
+  .hero .section-lead {
+    max-width: 38ch;
+    font-size: 1.15rem;
+  }
+
+  .beta {
+    max-width: 42ch;
+    margin-top: 1.15rem;
+    color: var(--ink-muted);
+  }
+
+  .beta strong {
+    color: var(--teal-bright);
+    font-weight: 600;
+  }
+
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+  }
+
+  .hero-shot,
+  .shots figure {
+    margin: 0;
+  }
+
+  .hero-shot img,
+  .shots img {
+    width: 100%;
+    border-radius: 0.75rem;
+    border: 1px solid var(--line);
+    background: var(--bg-elevated);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  }
+
+  figcaption {
+    margin-top: 0.65rem;
+    color: var(--steel);
+    font-size: 0.85rem;
+  }
+
+  .section {
+    padding-block: clamp(3.5rem, 7vw, 5.5rem);
+  }
+
+  .intro {
+    margin-bottom: 1.75rem;
+  }
+
+  .section-title {
+    max-width: 20ch;
+  }
+
+  .intro .section-lead {
+    max-width: 46ch;
+  }
+
+  .intro a,
+  .mac a {
+    color: var(--teal-bright);
+    border-bottom: 1px solid rgba(94, 234, 212, 0.35);
+  }
+
+  .shots {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem 1.5rem;
+  }
+
+  .card-list,
+  .packages,
+  .limits {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .card-list,
+  .packages {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .card-list li,
+  .packages li {
+    padding: 1.25rem 1.3rem;
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    background: var(--surface);
+  }
+
+  .card-list h3,
+  .packages h3 {
+    font-size: 1.15rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .card-list p,
+  .packages p,
+  .mac,
+  .disclaimer,
+  .limits li {
+    color: var(--ink-muted);
+  }
+
+  .packages a {
+    display: inline-block;
+    margin-top: 0.9rem;
+    color: var(--teal-bright);
+    font-weight: 600;
+  }
+
+  .packages code,
+  .mac code {
+    display: block;
+    margin-top: 0.85rem;
+    padding: 0.7rem 0.85rem;
+    border-radius: 0.45rem;
+    background: rgba(0, 0, 0, 0.28);
+    border: 1px solid var(--line);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.82rem;
+    line-height: 1.45;
+    color: var(--teal-bright);
+    overflow-x: auto;
+  }
+
+  .mac {
+    max-width: 62ch;
+    margin-top: 1.25rem;
+  }
+
+  .mac code {
+    display: inline;
+    margin-top: 0;
+    padding: 0.1rem 0.35rem;
+    font-size: 0.85em;
+  }
+
+  .limits {
+    display: grid;
+    gap: 0.85rem;
+    max-width: 68ch;
+  }
+
+  .limits li {
+    position: relative;
+    padding-left: 1.15rem;
+  }
+
+  .limits li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.6em;
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: var(--teal);
+  }
+
+  .disclaimer {
+    max-width: 62ch;
+    margin-top: 1.5rem;
+    font-size: 0.95rem;
+  }
+
+  @media (max-width: 900px) {
+    .hero-grid,
+    .shots,
+    .card-list,
+    .packages {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
